@@ -121,7 +121,7 @@ export function SectionTitle({ eyebrow, title }) {
   return (
     <div className="mb-12 text-center">
       <p className="eyebrow mb-3">{eyebrow}</p>
-      <h2 className="font-display text-4xl font-medium text-cream sm:text-5xl">{title}</h2>
+      <h2 className="font-display text-4xl font-semibold text-cream sm:text-5xl">{title}</h2>
       <Divider className="mt-5" />
     </div>
   );
@@ -155,9 +155,9 @@ export function Seal({ initials }) {
       {star(206)}
       <circle cx="120" cy="120" r="76" fill="none" stroke="#c9a24b" strokeWidth=".6" opacity=".45" />
       <g textAnchor="middle" fontFamily="Cormorant Garamond, serif" fontStyle="italic">
-        <text x="78" y="143" fontSize="66" fontWeight="500" fill="#fff6dc">{initials[0]}</text>
-        <text x="162" y="143" fontSize="66" fontWeight="500" fill="#fff6dc">{initials[1]}</text>
-        <text x="120" y="132" fontSize="30" fill="#e6cf8e">&amp;</text>
+        <text x="78" y="143" fontSize="66" fontWeight="600" fill="#fff6dc">{initials[0]}</text>
+        <text x="162" y="143" fontSize="66" fontWeight="600" fill="#fff6dc">{initials[1]}</text>
+        <text x="120" y="132" fontSize="30" fontWeight="600" fill="#e6cf8e">&amp;</text>
       </g>
     </svg>
   );

@@ -160,7 +160,7 @@ export default function ScratchReveal({ onRevealed, compact = false }) {
             <div className="absolute inset-0 flex flex-col items-center justify-center px-[20%] pb-[8%] text-center">
               <span className="shimmer-gold font-script text-[clamp(1.6rem,7.5vw,2.4rem)] leading-none">{scratch.title}</span>
               <span className="eyebrow mt-1 !text-[.55rem] sm:!text-[.65rem]">{fmtDate(ev.start, { weekday: 'long' })}</span>
-              <span className="font-display text-[clamp(1.5rem,7.5vw,2.5rem)] font-medium leading-tight text-gold-bright">{fmtDate(ev.start, { day: 'numeric', month: 'long' })}</span>
+              <span className="font-display text-[clamp(1.5rem,7.5vw,2.5rem)] font-semibold leading-tight text-gold-bright">{fmtDate(ev.start, { day: 'numeric', month: 'long' })}</span>
               <span className="font-display text-[clamp(1rem,4vw,1.4rem)] leading-tight text-cream">{fmtDate(ev.start, { year: 'numeric' })}</span>
               <span className="mt-1 font-display text-[clamp(.95rem,3.6vw,1.3rem)] italic text-gold-soft">{fmtTime(ev.start)} onwards</span>
             </div>

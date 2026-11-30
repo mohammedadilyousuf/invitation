@@ -60,6 +60,14 @@ export default function App() {
     }
   }, []);
 
+  // "Watch Again" restarts the music from the beginning along with the film.
+  const onFilmReplay = useCallback(() => {
+    const a = audioRef.current;
+    if (!a) return;
+    a.currentTime = 0;
+    a.play().then(() => setPlaying(true)).catch(() => {});
+  }, []);
+
   const revealed = phase !== 'closed';
   useWakeLock(started); // no screen timeout from the first tap onwards
 
@@ -77,7 +85,7 @@ export default function App() {
       <Petals active={revealed} />
       {phase !== 'done' && <Intro onTap={onTap} onReveal={() => setPhase('revealing')} onDone={() => setPhase('done')} />}
       {config.music && revealed && <MusicPlayer playing={playing} onToggle={toggleMusic} />}
-      {revealed && <Film onPauseChange={onFilmPause} />}
+      {revealed && <Film onPauseChange={onFilmPause} onReplay={onFilmReplay} />}
     </>
   );
 }

@@ -28,8 +28,8 @@ function Names() {
   return (
     <Stage>
       <motion.p {...rise(0.3)} className="shimmer-ivory font-arabic text-3xl sm:text-4xl" dir="rtl">{hero.bismillah}</motion.p>
-      <motion.p {...rise(1.2)} className="mx-auto mt-6 max-w-[17rem] font-display text-xl italic leading-relaxed text-cream sm:max-w-sm sm:text-2xl">{hero.welcome}</motion.p>
-      <motion.h1 {...rise(2.6)} className="mt-6 font-display font-medium italic leading-[1.1] tracking-wide">
+      <motion.p {...rise(1.2)} className="mx-auto mt-6 max-w-[17rem] font-display text-xl font-semibold italic leading-relaxed text-cream sm:max-w-sm sm:text-2xl">{hero.welcome}</motion.p>
+      <motion.h1 {...rise(2.6)} className="mt-6 font-display font-semibold italic leading-[1.1] tracking-wide">
         <span className="shimmer-ivory block text-5xl sm:text-6xl">{couple.groom}</span>
         <span className="my-1 block font-display text-3xl italic text-gold-soft">&amp;</span>
         <span className="shimmer-ivory block text-5xl sm:text-6xl">{couple.bride}</span>
@@ -68,7 +68,7 @@ function Hands() {
   return (
     <Stage>
       <motion.p {...rise(0.2)} className="eyebrow">Together</motion.p>
-      <motion.h2 {...rise(0.5)} className="shimmer-ivory mt-2 font-display text-4xl font-medium italic tracking-wide">{hands.title}</motion.h2>
+      <motion.h2 {...rise(0.5)} className="shimmer-ivory mt-2 font-display text-4xl font-semibold italic tracking-wide">{hands.title}</motion.h2>
       <motion.img
         {...rise(1)}
         src={handsImage()}
@@ -88,11 +88,11 @@ function EventScene({ ev }) {
       <motion.div {...rise(0.2)}>
         <Medallion size={38} className="mx-auto mb-2 block" />
         <p className="shimmer-ivory font-arabic text-4xl" dir="rtl" lang="ar">{ev.arabic}</p>
-        <h3 className="font-display text-3xl font-medium uppercase tracking-[.22em] text-cream">{ev.name}</h3>
+        <h3 className="font-display text-3xl font-semibold uppercase tracking-[.22em] text-cream">{ev.name}</h3>
       </motion.div>
       <motion.div {...rise(1)} className="mt-5">
         <p className="eyebrow">{fmtDate(ev.start, { weekday: 'long' })}</p>
-        <p className="shimmer-ivory my-1 font-display text-8xl font-medium leading-none">{fmtDate(ev.start, { day: 'numeric' })}</p>
+        <p className="shimmer-ivory my-1 font-display text-8xl font-semibold leading-none">{fmtDate(ev.start, { day: 'numeric' })}</p>
         <p className="font-display text-xl uppercase tracking-[.3em] text-cream">{fmtDate(ev.start, { month: 'long', year: 'numeric' })}</p>
       </motion.div>
       <motion.div {...rise(2)} className="mt-5 font-display text-xl text-cream">
@@ -113,7 +113,7 @@ function Closing({ onRsvp, onReplay }) {
   return (
     <Stage>
       <motion.div {...rise(0.2)} className="w-36"><Seal initials={couple.initials} /></motion.div>
-      <motion.p {...rise(1)} className="shimmer-ivory mt-8 font-display text-4xl font-medium italic leading-snug tracking-wide">{closing.line}</motion.p>
+      <motion.p {...rise(1)} className="shimmer-ivory mt-8 font-display text-4xl font-semibold italic leading-snug tracking-wide">{closing.line}</motion.p>
       <motion.p {...rise(1.8)} className="mt-6 font-display text-3xl text-cream">
         {couple.groom} <span className="font-script text-gold">&amp;</span> {couple.bride}
       </motion.p>
@@ -139,7 +139,7 @@ const Btn = ({ label, onClick, disabled, children }) => (
 );
 
 // The invitation as a self-playing film: timed scenes, a progress bar per scene, and a final scene that waits for the guest.
-export default function Film({ onPauseChange }) {
+export default function Film({ onPauseChange, onReplay }) {
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
   const [rsvpOpen, setRsvpOpen] = useState(false);
@@ -152,7 +152,7 @@ export default function Film({ onPauseChange }) {
     { key: 'hands', ms: 7000, node: <Hands /> },
     ...config.events.map((ev) => ({ key: ev.key, ms: 8000, node: <EventScene ev={ev} /> })),
     { key: 'countdown', ms: 6500, node: <Stage><Countdown /></Stage> },
-    { key: 'closing', ms: 0, bg: 'curtains', node: <Closing onRsvp={() => setRsvpOpen(true)} onReplay={() => go(0)} /> },
+    { key: 'closing', ms: 0, bg: 'curtains', node: <Closing onRsvp={() => setRsvpOpen(true)} onReplay={() => { onReplay?.(); go(0); }} /> },
   ];
   const last = scenes.length - 1;
   const go = (i) => { setScratched(false); setIndex(Math.max(0, Math.min(last, i))); };
@@ -161,7 +161,7 @@ export default function Film({ onPauseChange }) {
 
   return (
     <div className="fixed inset-0 z-10 flex justify-center">
-    <div className="column relative h-full w-full overflow-hidden">
+    <div className="column relative h-full w-full overflow-hidden font-semibold">
       {/* persistent backdrop */}
       {/* the pearl curtains frame only the opening and closing scenes; elsewhere they fade away */}
       <motion.div className="absolute inset-0" animate={{ opacity: scene.bg === 'curtains' ? 1 : 0 }} transition={{ duration: 1.2 }}>

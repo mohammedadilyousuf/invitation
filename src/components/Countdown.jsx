@@ -43,7 +43,7 @@ export default function Countdown() {
               {cd.parts.map(([label, v]) => (
                 <Frame key={label} ch={10} bg="#0e0a06">
                   <div className="px-1 py-6 text-center">
-                    <div className="font-display text-4xl font-medium tabular-nums text-gold-bright">{pad(v)}</div>
+                    <div className="font-display text-4xl font-semibold tabular-nums text-gold-bright">{pad(v)}</div>
                     <div className="eyebrow mt-2 !text-[.55rem] !tracking-[.2em]">{label}</div>
                   </div>
                 </Frame>
